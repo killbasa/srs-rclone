@@ -1,0 +1,4 @@
+configs/rclone.conf
+target/
+recordings/
+.env*

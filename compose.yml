@@ -1,0 +1,41 @@
+# OBS: rtmp://localhost:1935/live/livestream?app=srs_rclone&stream=test_stream
+---
+services:
+  srs-rclone:
+    image: killbasa/srs-rclone:latest
+    build:
+      context: .
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      SRS_CONFIG_FILE: /etc/srs-rclone/srs.conf
+      RCLONE_CONFIG: /etc/srs-rclone/rclone.conf
+    volumes:
+      - ./configs/srs.conf:/etc/srs-rclone/srs.conf:ro
+      - ./configs/rclone.conf:/etc/srs-rclone/rclone.conf:ro
+      - ./recordings:/recordings
+    # ports:
+    #   - 1935:1935/tcp # RTMP
+    network_mode: host
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.15
+    container_name: seaweedfs
+    restart: unless-stopped
+    command: [
+        "mini", #
+        "-dir=/data",
+        "-ip=0.0.0.0",
+        "-admin.user=root",
+        "-admin.password=password",
+      ]
+    volumes:
+      - seaweedfs_data:/data
+    ports:
+      - 127.0.0.1:8333:8333 # S3
+      - 127.0.0.1:23646:23646 # Admin UI http://localhost:23646
+
+volumes:
+  seaweedfs_data:
+    driver: local
