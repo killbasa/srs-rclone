@@ -2,7 +2,7 @@
 ---
 services:
   srs-rclone:
-    image: killbasa/srs-rclone:latest
+    image: ghcr.io/killbasa/srs-rclone:v6.0.184
     build:
       context: .
     restart: unless-stopped
@@ -20,7 +20,7 @@ services:
     network_mode: host
 
   seaweedfs:
-    image: chrislusf/seaweedfs:4.15
+    image: chrislusf/seaweedfs:4.17
     container_name: seaweedfs
     restart: unless-stopped
     command: [

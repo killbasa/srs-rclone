@@ -1,5 +1,5 @@
 # srs uses ubuntu focal
-FROM rust:1.94.0-slim-bullseye AS builder
+FROM rust:1.94.1-slim-bullseye AS builder
 
 WORKDIR /temp
 
@@ -9,6 +9,11 @@ COPY ./Cargo.toml ./Cargo.lock ./
 RUN cargo build --locked --release
 
 FROM ossrs/srs:v6.0.184
+
+LABEL org.opencontainers.image.title="srs-rclone"
+LABEL org.opencontainers.image.authors="killbasa <contact@killbasa.com>"
+LABEL org.opencontainers.image.source=https://github.com/killbasa/srs-rclone
+LABEL org.opencontainers.image.licenses=MIT
 
 RUN apt-get update -y && \
 	apt-get install -y supervisor rclone && \
