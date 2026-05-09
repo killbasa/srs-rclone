@@ -9,18 +9,17 @@ services:
     env_file:
       - ./.env
     environment:
-      SRS_CONFIG_FILE: /etc/srs-rclone/srs.conf
       RCLONE_CONFIG: /etc/srs-rclone/rclone.conf
     volumes:
-      - ./configs/srs.conf:/etc/srs-rclone/srs.conf:ro
+      - ./configs/srs.conf:/opt/conf/srs.conf:ro
       - ./configs/rclone.conf:/etc/srs-rclone/rclone.conf:ro
       - ./recordings:/recordings
-    # ports:
-    #   - 1935:1935/tcp # RTMP
-    network_mode: host
+    ports:
+      - 1935:1935/tcp # RTMP
+    # network_mode: host
 
   seaweedfs:
-    image: chrislusf/seaweedfs:4.17
+    image: chrislusf/seaweedfs:4.23
     container_name: seaweedfs
     restart: unless-stopped
     command: [

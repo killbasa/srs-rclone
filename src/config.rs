@@ -21,8 +21,8 @@ impl Config {
 
         Config {
             server: ServerConfig {
-                host: env::var("HOST").unwrap_or("127.0.0.1".to_string()),
-                port: env::var("PORT").unwrap_or("4800".to_string()).parse().unwrap_or(3000),
+                host: env::var("DVR_HOST").unwrap_or("127.0.0.1".to_string()),
+                port: env::var("DVR_PORT").unwrap_or("4800".to_string()).parse().unwrap_or(3000),
                 log_level: level,
             },
         }

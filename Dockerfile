@@ -1,5 +1,5 @@
 # srs uses ubuntu focal
-FROM rust:1.94.1-slim-bullseye AS builder
+FROM rust:1.95.0-slim-bullseye AS builder
 
 WORKDIR /temp
 
@@ -28,6 +28,6 @@ RUN mkdir /recordings && \
 COPY configs/supervisord.conf /etc/supervisord.conf
 COPY --from=builder /temp/target/release/srs-rclone /etc/srs-rclone/app
 
-ENV SRS_VHOST_HTTP_HOOKS_ON_DVR=http://localhost:4800/dvr
+ENV SRS_VHOST_HTTP_HOOKS_ON_DVR=http://127.0.0.1:4800/dvr
 
 CMD ["/usr/bin/supervisord"]
